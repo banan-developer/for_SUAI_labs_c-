@@ -19,4 +19,7 @@ public:
 
     void insert(int index, const AEROFLOT& flight);
     void remove(int index);
+    void edit(int index, const AEROFLOT& flight);
+    void sortByDestination();
+    void findByAircraftType(const std::string& type) const;
 };

@@ -1,0 +1,3 @@
+I want to become a Go developer.
+I study at university.
+I love programming.

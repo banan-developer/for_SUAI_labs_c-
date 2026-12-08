@@ -128,3 +128,40 @@ void FlightList::remove(int index) {
     flights = newFlights;
     size--;
 }
+
+void FlightList::sortByDestination() {
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - i - 1; j++) {
+            if (flights[j].getDestination() >
+                flights[j + 1].getDestination()) {
+
+                swap(flights[j], flights[j + 1]);
+            }
+        }
+    }
+}
+
+void FlightList::edit(int index, const AEROFLOT& flight) {
+    if (index < 0 || index >= size) {
+        throw out_of_range("Invalid edit position");
+    }
+
+    flights[index] = flight;
+}
+
+void FlightList::findByAircraftType(const string& type) const {
+    bool found = false;
+
+    for (int i = 0; i < size; i++) {
+        if (flights[i].getAircraftType() == type) {
+            cout << flights[i].getDestination() << " - "
+                << flights[i].getFlightNumber() << '\n';
+
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "No matching flights\n";
+    }
+}
